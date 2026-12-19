@@ -1849,10 +1849,7 @@ end
 # ─── text renderer ────────────────────────────────────────────────────────────
 # Draws diagrams as plain text, for terminals, docs and anything that cannot show images.
 
-def _mm_chars(s):
-  # Older mq returned empty strings at both ends of split(s, ""); newer mq does not.
-  filter(split(to_string(s), ""), fn(c): c != "";)
-end
+def _mm_chars(s): chars(to_string(s));
 
 def _mm_is_wide(c):
   is_regex_match(c, "[\\x{1100}-\\x{115F}\\x{2E80}-\\x{A4CF}\\x{AC00}-\\x{D7A3}\\x{F900}-\\x{FAFF}\\x{FE30}-\\x{FE6F}\\x{FF00}-\\x{FF60}\\x{FFE0}-\\x{FFE6}\\x{1F300}-\\x{1FAFF}]")
